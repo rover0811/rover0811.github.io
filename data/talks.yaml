@@ -56,3 +56,9 @@
   venue: "Pything"
   title: "분석계란 무엇인가?: Kimball Data Warehouse Toolkit"
   pdf: "pything-11.pdf"
+
+# session이 없는 항목은 초청 발표다. Pything 회차 목록보다 위에 표시된다.
+- venue: "Devcon"
+  kind: "연사 발표"
+  title: "로봇 연구 조직에서 데이터 엔지니어는 무엇을 하는가?: SDLC에서 MLOps까지"
+  pdf: "robot-data-engineer.pdf"

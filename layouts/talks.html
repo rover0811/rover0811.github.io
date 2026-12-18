@@ -4,12 +4,16 @@
     <div class="site-content">
       {{ with .Content }}<div class="site-blog-intro content">{{ . }}</div>{{ end }}
       <ol class="site-blog-list">
-        {{- range sort (site.Data.talks | default slice) "session" "desc" }}
+        {{- $talks := site.Data.talks | default slice }}
+        {{- $invited := slice }}{{- $series := slice }}
+        {{- range $talks }}{{ if .session }}{{ $series = $series | append . }}{{ else }}{{ $invited = $invited | append . }}{{ end }}{{ end }}
+        {{- range $invited | append (sort $series "session" "desc") }}
           {{- $pdf := "" }}
           {{- with .pdf }}{{ $pdf = printf "talks/%s" . | relURL }}{{ end }}
           {{- $meta := slice }}
           {{- with .venue }}{{ $meta = $meta | append . }}{{ end }}
           {{- with .session }}{{ $meta = $meta | append (printf "%d회차" .) }}{{ end }}
+          {{- with .kind }}{{ $meta = $meta | append . }}{{ end }}
           {{- with .date }}{{ $meta = $meta | append ((time .).Format "Jan 2, 2006") }}{{ end }}
           <li class="site-blog-entry">
             <p class="site-blog-date">{{ delimit $meta " / " }}</p>
